@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dr J Dental Clinic, Cyberjaya (unofficial demo)</title>
+  <meta name="description" content="Unofficial website demo for Dr J Dental Clinic, Kanvas SOHO, Cyberjaya.">
+  <link rel="icon" type="image/png" href="icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+  <a class="skip" href="#book">Skip to booking</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="#top">
+      <img src="logo-mark.png" alt="" width="447" height="291">
+      <span>Dr J Dental<small>Cyberjaya</small></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#dentists">Dentists</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="button small bar-cta" href="#book">Book<span class="long">&nbsp;appointment</span></a>
+    <button class="burger" id="burger" type="button" aria-expanded="false" aria-controls="nav"><span></span><span></span><b class="sr">Menu</b></button>
+  </header>
+
+  <main id="top">
+    <div class="hero">
+      <div class="intro">
+        <p class="open" id="open-status" role="status">Monday to Saturday</p>
+        <h1>Gentle dental care for the whole family</h1>
+        <p class="lead">Dr J Dental Clinic at Kanvas SOHO, Cyberjaya. Pick a time that suits you and send your request on WhatsApp.</p>
+        <ul class="trust">
+          <li><strong>4.9 <span aria-hidden="true">★</span></strong>159 Google reviews</li>
+          <li><strong>6 days</strong>Monday to Saturday</li>
+          <li><strong>Step-free</strong>Wheelchair access</li>
+        </ul>
+        <svg class="smile" viewBox="0 0 320 90" aria-hidden="true"><path d="M20 22C70 82 250 82 300 22" fill="none" stroke="#8ea3da" stroke-width="7" stroke-linecap="round"/><g fill="#405ba3"><circle cx="20" cy="22" r="6"/><circle cx="300" cy="22" r="6"/></g></svg>
+      </div>
+
+      <section id="book" class="book" aria-labelledby="book-title">
+        <h2 id="book-title">Book appointment</h2>
+        <form id="booking" novalidate>
+          <fieldset>
+            <legend>1. What do you need?</legend>
+            <div class="chips" id="services-pick"></div>
+          </fieldset>
+          <label for="date">2. Choose a date</label>
+          <input type="date" id="date" aria-describedby="date-error">
+          <p class="error" id="date-error" role="alert"></p>
+          <fieldset aria-describedby="time-error">
+            <legend>3. Choose a time</legend>
+            <div class="chips times" id="times"><p class="hint">Choose a date to see times.</p></div>
+          </fieldset>
+          <p class="error" id="time-error" role="alert"></p>
+          <label for="name">4. Your name</label>
+          <input type="text" id="name" autocomplete="name" aria-describedby="name-error">
+          <p class="error" id="name-error" role="alert"></p>
+          <button class="button wide" type="submit">Continue on WhatsApp</button>
+          <p class="hint">This is a request, not a confirmed booking. The clinic confirms your time. This page does not save or send your details; they only go into your WhatsApp message.</p>
+        </form>
+      </section>
+    </div>
+
+    <section id="services" class="section">
+      <h2 class="reveal">Services</h2>
+      <p class="note">Named by patients in reviews or shown on the clinic's Facebook page. Prices are placeholders.</p>
+      <ul class="services" id="service-list"></ul>
+    </section>
+
+    <section class="band">
+      <div class="section">
+        <h2 class="reveal">What patients say</h2>
+        <p class="note">Themes from Google reviews, in our words.</p>
+        <ul class="themes">
+          <li class="reveal"><h3>Calm with nervous patients</h3><p>Several people who feared the dentist say they felt at ease here.</p></li>
+          <li class="reveal"><h3>Clear explanations</h3><p>Patients mention that the dentist explains the treatment options before starting.</p></li>
+          <li class="reveal"><h3>Good with children</h3><p>Families describe patient care for their children, who were happy to come back.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="dentists" class="section">
+      <h2 class="reveal">Our dentists</h2>
+      <ul class="dentists">
+        <li class="reveal"><i aria-hidden="true"></i><h3>[Dentist name]</h3><p>[Qualifications]<br>[Areas of interest]</p></li>
+        <li class="reveal"><i aria-hidden="true"></i><h3>[Dentist name]</h3><p>[Qualifications]<br>[Areas of interest]</p></li>
+        <li class="reveal"><i aria-hidden="true"></i><h3>[Dentist name]</h3><p>[Qualifications]<br>[Areas of interest]</p></li>
+      </ul>
+    </section>
+
+    <section id="faq" class="section narrow">
+      <h2 class="reveal">Common questions</h2>
+      <details><summary>Do I need an appointment?</summary><p>Yes, appointments are recommended. Request one above or call the clinic.</p></details>
+      <details><summary>How can I pay?</summary><p>Credit cards, debit cards and contactless mobile payments are listed. Ask the clinic about other methods.</p></details>
+      <details><summary>Is the clinic wheelchair accessible?</summary><p>The listing shows a wheelchair-accessible car park, entrance and toilet.</p></details>
+      <details><summary>What if I have pain or swelling?</summary><p>Call the clinic on 03-8322 6006 rather than waiting for a reply to a message. For a medical emergency, go to a hospital or call 999.</p></details>
+      <details><summary>How much does treatment cost?</summary><p>[Price guidance from the clinic]</p></details>
+    </section>
+
+    <section id="visit" class="section">
+      <h2 class="reveal">Visit us</h2>
+      <div class="columns">
+        <div>
+          <address>1-3 Retail Lot, Kanvas SOHO,<br>Jalan Teknokrat 6, 63000 Cyberjaya, Selangor</address>
+          <iframe class="map" title="Map showing Dr J Dental Clinic" loading="lazy" src="https://www.google.com/maps?q=2.9134014,101.6553953&z=16&output=embed"></iframe>
+          <a class="button ghost" href="https://www.google.com/maps/dir/?api=1&destination=2.9134014,101.6553953" target="_blank" rel="noopener">Get directions</a>
+        </div>
+        <div>
+          <h3>Opening hours</h3>
+          <dl class="hours" id="hours"></dl>
+          <p class="note">Public holiday hours may differ.</p>
+          <p class="phones">Phone <a href="tel:+60383226006">03-8322 6006</a><br>WhatsApp <a href="https://wa.me/60192552555" target="_blank" rel="noopener">019-255 2555</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><img src="logo-full.png" alt="Dr J Dental Clinic logo" loading="lazy">Unofficial website demo for Dr J Dental Clinic. Not the clinic's official site. Please confirm any appointment with the clinic.</footer>
+
+  <div class="dock">
+    <a class="button ghost" href="tel:+60383226006">Call</a>
+    <a class="button" href="https://wa.me/60192552555" target="_blank" rel="noopener">WhatsApp</a>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
