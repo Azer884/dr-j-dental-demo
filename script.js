@@ -133,3 +133,40 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+// Tooth repair follows the scroll position, so scrolling back up reverses it.
+const repair = $("#repair");
+const still = matchMedia("(prefers-reduced-motion: reduce)");
+const wide = matchMedia("(min-width: 940px)");
+// Progress of one step, from 0 to 1, between two points of the whole animation
+const step = (p, from, to) => Math.min(Math.max((p - from) / (to - from), 0), 1);
+
+function drawRepair() {
+  // Wide screens keep the tooth in view; on phones finish as it nears the top
+  const end = wide.matches ? 380 : Math.max(300, repair.getBoundingClientRect().top + scrollY - innerHeight * 0.2);
+  const p = still.matches ? 1 : step(scrollY, 0, end);
+  const join = step(p, 0, 0.4);      // 1. broken corner returns
+  const seal = step(p, 0.4, 0.65);   // 2. crack closes
+  const fill = step(p, 0.6, 0.85);   // 3. cavity is filled
+  const shine = step(p, 0.82, 1);    // 4. polish and sparkle
+  const away = 1 - (1 - Math.pow(1 - join, 3));
+  repair.querySelector(".piece").setAttribute("transform", `translate(${42 * away} ${-30 * away}) rotate(${24 * away} 170 60)`);
+  repair.querySelectorAll(".seam").forEach((el) => { el.style.opacity = 1 - step(p, 0.34, 0.5); });
+  const crack = repair.querySelector(".crack");
+  crack.style.opacity = seal < 1 ? 1 : 0;
+  crack.style.strokeDashoffset = seal;
+  repair.querySelector(".cavity").style.opacity = fill < 1 ? 1 : 0;
+  const filling = repair.querySelector(".filling");
+  filling.style.opacity = fill && 1 - shine;
+  filling.style.transform = `scale(${fill})`;
+  repair.querySelector(".gloss").style.opacity = shine;
+  repair.querySelectorAll(".sparkles path").forEach((el, i) => {
+    const s = step(shine, i * 0.2, 0.6 + i * 0.2);
+    el.style.opacity = s;
+    el.style.transform = `scale(${s}) rotate(${(1 - s) * 90}deg)`;
+  });
+}
+addEventListener("scroll", drawRepair, { passive: true });
+addEventListener("resize", drawRepair);
+still.addEventListener("change", drawRepair);
+drawRepair();

@@ -54,9 +54,6 @@ h3 { font-size: 1.15rem; color: var(--navy); }
 .trust { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 28px; color: var(--soft); font-size: 14px; line-height: 1.35; }
 .trust li { padding-top: 12px; border-top: 2px solid var(--tint); }
 .trust strong { display: block; color: var(--navy); font-size: 1.3rem; white-space: nowrap; }
-.smile { display: none; width: 260px; margin-top: 36px; }
-.smile path { stroke-dasharray: 340; animation: draw 1.4s .3s var(--ease) both; }
-@keyframes draw { from { stroke-dashoffset: 340; } to { stroke-dashoffset: 0; } }
 
 .book { padding: 24px 18px; border: 1px solid var(--line); border-radius: 22px; background: var(--wash); animation: rise .7s var(--ease) both; }
 @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
@@ -128,8 +125,7 @@ footer { padding: 28px 20px; border-top: 1px solid var(--line); color: var(--sof
 }
 @media (min-width: 940px) {
   .hero { grid-template-columns: 1fr 460px; gap: 56px; align-items: start; padding-top: 56px; }
-  .intro { position: sticky; top: 120px; }
-  .smile { display: block; }
+  .intro { position: sticky; top: 88px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
@@ -138,3 +134,14 @@ footer { padding: 28px 20px; border-top: 1px solid var(--line); color: var(--sof
 }
 
 footer img { display: block; width: 120px; height: auto; margin: 0 auto 14px; }
+
+/* Scroll-driven tooth repair. Without JavaScript it shows the repaired tooth. */
+.repair { width: min(240px, 72%); margin: 28px auto 0; }
+.repair svg { display: block; width: 100%; height: auto; overflow: visible; }
+.enamel { fill: #fff; stroke: #405ba3; stroke-width: 9; stroke-linejoin: round; }
+.seam, .crack { fill: none; stroke: #22356b; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.crack { stroke-dasharray: 1; }
+.cavity { fill: #22356b; opacity: 0; }
+.filling { fill: #c2cbe6; opacity: 0; transform-box: fill-box; transform-origin: center; }
+.gloss { fill: none; stroke: #8ea3da; stroke-width: 7; stroke-linecap: round; }
+.sparkles path { fill: #405ba3; transform-box: fill-box; transform-origin: center; }
